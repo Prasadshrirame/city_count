@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>City Counter</title>
+</head>
+<body>
+    <h2>City Counter App</h2>
+    <input type="text" id="letterInput" maxlength="1" placeholder="Enter a letter">
+    <button onclick="getCount()">Check</button>
+    <p id="result"></p>
+
+    <script>
+        async function getCount() {
+            let letter = document.getElementById("letterInput").value;
+            if (!letter) {
+                alert("Please enter a letter!");
+                return;
+            }
+
+            let response = await fetch(`http://localhost:8080/cities/count?letter=${letter}`);
+            let data = await response.json();
+            document.getElementById("result").innerText =
+                `Cities starting with '${data.letter}': ${data.count}`;
+        }
+    </script>
+</body>
+</html>
